@@ -1,6 +1,5 @@
 package dev.ericdeandrea.docling.ai.ingestion.extraction;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -9,8 +8,7 @@ import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import io.quarkus.test.junit.QuarkusTest;
 
 import ai.docling.serve.api.DoclingServeApi;
 import ai.docling.serve.api.chunk.request.HybridChunkDocumentRequest;
@@ -18,7 +16,8 @@ import ai.docling.serve.api.convert.request.ConvertDocumentRequest;
 import ai.docling.serve.api.convert.request.options.ConvertDocumentOptions;
 import ai.docling.serve.api.convert.request.options.OutputFormat;
 
-import io.quarkus.test.junit.QuarkusTest;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
 
 // Utility test that captures real Docling Serve responses and writes them to
 // src/test/resources/__files/ — the directory WireMock serves stub responses from.
@@ -57,8 +56,8 @@ class CaptureDoclingResponsesTest {
             .toCompletableFuture()
             .join();
 
-        var json = objectMapper.copy()
-            .enable(SerializationFeature.INDENT_OUTPUT)
+        var json = objectMapper
+            .writer(SerializationFeature.INDENT_OUTPUT)
             .writeValueAsString(response);
         Files.writeString(OUTPUT_DIR.resolve("docling-convert-response.json"), json);
         System.out.println("Captured conversion response: %d bytes".formatted(json.length()));
@@ -75,8 +74,8 @@ class CaptureDoclingResponsesTest {
             .toCompletableFuture()
             .join();
 
-        var json = objectMapper.copy()
-            .enable(SerializationFeature.INDENT_OUTPUT)
+        var json = objectMapper
+            .writer(SerializationFeature.INDENT_OUTPUT)
             .writeValueAsString(response);
         Files.writeString(OUTPUT_DIR.resolve("docling-chunk-response.json"), json);
         System.out.println("Captured chunking response: %d bytes".formatted(json.length()));
