@@ -21,7 +21,7 @@
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
         <surefire-plugin.version>3.6.1</surefire-plugin.version>
         <quarkus-langchain4j.version>2.0.0</quarkus-langchain4j.version>
-        <vaadin.version>25.4.0-beta4</vaadin.version>
+        <vaadin.version>25.4.0-rc2</vaadin.version>
         <quarkus-docling.version>1.5.3</quarkus-docling.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <browserless-test.version>25.4.0-beta2</browserless-test.version>
