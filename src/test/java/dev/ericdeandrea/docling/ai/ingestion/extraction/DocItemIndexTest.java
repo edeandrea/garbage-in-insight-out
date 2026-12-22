@@ -2,11 +2,14 @@ package dev.ericdeandrea.docling.ai.ingestion.extraction;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
+import ai.docling.core.DoclingDocument;
 import ai.docling.core.DoclingDocument.BaseTextItem;
 import ai.docling.core.DoclingDocument.DocItemLabel;
 import ai.docling.core.DoclingDocument.RefItem;
@@ -191,6 +194,33 @@ class DocItemIndexTest {
             .hasSize(2)
             .extracting(BaseTextItem::getText)
             .containsExactlyInAnyOrder("Patents", "8%");
+    }
+
+    @Test
+    void orphanedChildrenOfPreservesDocumentOrder() {
+        var parentRef = RefItem.builder().ref("#/pictures/1").build();
+
+        // Figure 2's labels, using the refs Docling assigns them in the fixture PDF
+        var labels = List.of("Patents", "8%", "Scientific", "17%", "Financial", "32%",
+            "Tenders", "6%", "Laws", "16%", "Manuals", "21%");
+
+        var texts = IntStream.range(0, labels.size())
+            .<BaseTextItem>mapToObj(i -> TextItem.builder()
+                .selfRef("#/texts/%d".formatted(347 + i))
+                .label(DocItemLabel.TEXT)
+                .text(labels.get(i))
+                .parent(parentRef)
+                .build())
+            .toList();
+
+        var index = DocItemIndex.of(DoclingDocument.builder()
+            .name("figure-2")
+            .texts(texts)
+            .build());
+
+        assertThat(index.orphanedChildrenOf("#/pictures/1", Set.of()))
+            .extracting(BaseTextItem::getText)
+            .containsExactlyElementsOf(labels);
     }
 
     @Test

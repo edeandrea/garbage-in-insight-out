@@ -176,7 +176,7 @@ hand-wave."*
 
 ### 5. Table quantitative (the knockout)
 
-> "By how many mAP points does YOLOv5x outperform Faster R-CNN overall?"
+> "By how many mAP points does YOLOv5x6 outperform Faster R-CNN on the Caption class in Table 2?"
 
 - **Mode A:** Can't answer — "I don't have enough information."
 - **Mode B:** Can't answer — "the actual table with numerical values

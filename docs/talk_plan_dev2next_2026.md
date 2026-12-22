@@ -95,7 +95,8 @@ it's not a cherry-picked example.
    get the label right, but evidence escalates: A bare assertion, B
    assertion + retrieval metadata, C assertion + actual per-class mAP
    scores.
-5. **Table quantitative knockout** (mAP gap, Caption row: YOLOv5x6 77.7
+5. **Table quantitative knockout** ("By how many mAP points does YOLOv5x6
+   outperform Faster R-CNN on the Caption class in Table 2?", YOLOv5x6 77.7
    vs. FRCNN R101 70.1): A and B can't answer at all, C computes 7.6
    points correctly. Verified empirically via `ChunkSizeSimulationTest`
    that `maxTokens=300` is what causes Mode B's chunker to fragment

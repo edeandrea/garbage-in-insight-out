@@ -1,5 +1,6 @@
 package dev.ericdeandrea.docling.ai.ingestion.extraction;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -19,8 +20,14 @@ record DocItemIndex(
 ) {
 
     static DocItemIndex of(DoclingDocument doc) {
+        // Keep Docling's order: orphanedChildrenOf iterates this map, and a chart label is only
+        // meaningful next to its value (e.g., "Patents 8%")
         var textsByRef = doc.getTexts().stream()
-            .collect(Collectors.toMap(BaseTextItem::getSelfRef, Function.identity()));
+            .collect(Collectors.toMap(
+                BaseTextItem::getSelfRef,
+                Function.identity(),
+                (first, _) -> first,
+                LinkedHashMap::new));
 
         var tablesByRef = doc.getTables().stream()
             .collect(Collectors.toMap(TableItem::getSelfRef, Function.identity()));
