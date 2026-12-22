@@ -57,6 +57,7 @@ quarkus:
         timeout: 60s
         chat-model:
           model-id: qwen3:30b-a3b
+          temperature: 0
         embedding-model:
           model-id: nomic-embed-text
 
